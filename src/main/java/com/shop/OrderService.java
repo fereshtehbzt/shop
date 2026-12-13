@@ -1,11 +1,30 @@
 package com.shop;
 
-import com.sun.jndi.ldap.Connection;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
 public class OrderService {
     private Connection connection;
 
     public OrderService(Connection connection) {
         this.connection = connection;
+    }
+
+    public void showAllOrders() throws SQLException {
+        try (Connection connection = DatabaseConnector.getConnection()) {
+            String sql = "select * from orders inner join customer on customer.id = orders.customer_id";
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            ResultSet resultSet = preparedStatement.executeQuery();
+            while (resultSet.next()) {
+                System.out.println(resultSet.getString("id") + ", " + resultSet.getString("product_name") + ", " +
+                        resultSet.getString("date") + ", " + resultSet.getString("customer_id") + ", " +
+                        resultSet.getString("name") + ", " + resultSet.getString("phone"));
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 }
