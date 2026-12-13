@@ -1,13 +1,15 @@
 package com.shop;
 
-/**
- * Hello world!
- *
- */
-public class App 
-{
-    public static void main( String[] args )
-    {
-        System.out.println( "Hello World!" );
+import java.sql.Connection;
+import java.sql.SQLException;
+
+public class App {
+    public static void main(String[] args) {
+     try (Connection connection = DatabaseConnector.getConnection()) {
+         OrderService orderService = new OrderService(connection);
+         orderService.showAllOrders();
+     }catch (SQLException e){
+         e.printStackTrace();
+     }
     }
 }
