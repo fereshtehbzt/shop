@@ -1,0 +1,15 @@
+package com.shop;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+public class DatabaseConnector {
+    private static String URL = "jdbc:mysql://localhost:3306/shop";
+    private static String USER = "fereshtehbzt";
+    private static String PASS = "31011377";
+
+    public static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(URL, USER, PASS);
+    }
+}
